@@ -1,7 +1,30 @@
 // App state
-let currentJurisdiction = "city_santa_cruz";
+const jurisdictionKeys = Object.keys(typeof JURISDICTIONS !== 'undefined' ? JURISDICTIONS : {});
+let currentJurisdiction = jurisdictionKeys[0] || "";
 let myDonut = null;
 let currentData = null;
+
+// Build jurisdiction switcher buttons dynamically from docs/data.js
+function initJurisdictionSwitcher() {
+    const switcher = document.getElementById('jurisdictionSwitcher');
+    if (!switcher) return;
+    if (jurisdictionKeys.length <= 1) {
+        switcher.innerHTML = '';
+        switcher.style.display = 'none';
+        return;
+    }
+    switcher.innerHTML = jurisdictionKeys.map((key, idx) => {
+        const entry = JURISDICTIONS[key];
+        const label = (entry && entry.name) ? entry.name : key;
+        const activeClass = idx === 0 ? ' active' : '';
+        return `<button class="jurisdiction-btn${activeClass}" data-key="${key}">${label}</button>`;
+    }).join('');
+    switcher.querySelectorAll('.jurisdiction-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            loadDoughnut(btn.dataset.key);
+        });
+    });
+}
 
 // Map dimension names to data objects for detail panel lookup
 let dimensionDataMap = {};
@@ -82,11 +105,19 @@ function getDoughnutSize() {
 
 // --- Load doughnut ---
 function loadDoughnut(jurisdictionKey) {
+    if (!jurisdictionKey || !JURISDICTIONS[jurisdictionKey]) return;
     currentJurisdiction = jurisdictionKey;
     currentData = JURISDICTIONS[jurisdictionKey];
     dimensionDataMap = {};
 
-    // Update header info
+    // Update header & document title dynamically for any forked region
+    const siteTitle = document.getElementById('siteTitle');
+    if (siteTitle && currentData.name) {
+        siteTitle.textContent = `${currentData.name} Doughnut Economics`;
+        document.title = `${currentData.name} — Doughnut Economics Portrait`;
+    }
+
+    // Update jurisdiction info
     document.getElementById('jurisdictionName').textContent = currentData.name;
     document.getElementById('jurisdictionPop').textContent = 'Population: ' + currentData.population;
     document.getElementById('jurisdictionDesc').textContent = currentData.description;
@@ -209,6 +240,8 @@ document.getElementById('lightbox').addEventListener('click', () => {
 // Intercept canvas clicks for dimension detail
 function setupClickInterceptor() {
     const canvas = document.getElementById('doughnutCanvas');
+    if (!canvas || canvas.dataset.clickBound) return;
+    canvas.dataset.clickBound = '1';
     canvas.addEventListener('click', () => {
         setTimeout(() => {
             const dim = myDonut.getSelectedDimension();
@@ -219,25 +252,21 @@ function setupClickInterceptor() {
     });
 }
 
-// Jurisdiction switcher buttons
-document.querySelectorAll('.jurisdiction-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        loadDoughnut(btn.dataset.key);
-    });
-});
-
-// Keyboard shortcuts
+// Keyboard shortcuts (1-9 switch jurisdictions dynamically, d toggles dark mode)
 document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === '1') loadDoughnut('city_santa_cruz');
-    if (e.key === '2') loadDoughnut('santa_cruz_county');
-    if (e.key === '3') loadDoughnut('watsonville');
+    const idx = parseInt(e.key, 10) - 1;
+    if (!Number.isNaN(idx) && idx >= 0 && idx < jurisdictionKeys.length) {
+        loadDoughnut(jurisdictionKeys[idx]);
+    }
     if (e.key === 'd') toggleTheme();
 });
 
 // Initialize
-loadDoughnut('city_santa_cruz');
-setupClickInterceptor();
+initJurisdictionSwitcher();
+if (currentJurisdiction) {
+    loadDoughnut(currentJurisdiction);
+}
 
 // Resize doughnut on window resize (debounced)
 let resizeTimer;

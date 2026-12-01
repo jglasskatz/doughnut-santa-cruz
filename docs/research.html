@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Gap Analysis — Santa Cruz Doughnut Economics</title>
+    <title>Data Gap Analysis — Doughnut Economics Portrait</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -280,10 +280,9 @@
     <div class="top-bar">
         <div>
             <h1>Researcher Data Gap Analysis</h1>
-            <div class="subtitle">Santa Cruz Doughnut Economics — Data Completeness & Quality Report</div>
+            <div class="subtitle">Doughnut Economics Portrait — Data Completeness & Quality Report</div>
         </div>
         <div style="display:flex;gap:1rem;">
-            <a href="outreach.html">Outreach Directory</a>
             <a href="index.html">Back to Doughnut</a>
         </div>
     </div>
@@ -774,27 +773,27 @@
         }
 
         // Recommended data sources
-        html += '<h3>Recommended Data Sources for Filling Gaps</h3>';
-        html += '<p>The following sources are recommended for filling the identified gaps, organized by dimension type:</p>';
+        html += '<h3>Recommended Primary Sources for Filling Gaps</h3>';
+        html += '<p>Follow the Tier 1 (local official plans/reports) → Tier 2 (state & federal agencies) → Tier 3 (research institutes) hierarchy in <code>.claude/skills/doughnut-research/</code>:</p>';
 
-        html += '<p><strong>Social Foundation (County & Watsonville):</strong></p><ul>';
-        html += '<li><strong>Food</strong>: Second Harvest Food Bank (thefoodbank.org), USDA Food Environment Atlas, Feeding America Map the Meal Gap</li>';
-        html += '<li><strong>Health</strong>: Census ACS (data.census.gov), County Health Rankings (countyhealthrankings.org), DataShare SCC</li>';
-        html += '<li><strong>Education</strong>: CA Dept of Education DataQuest (dq.cde.ca.gov), Public School Review, CAASPP test results</li>';
-        html += '<li><strong>Income & Work</strong>: Census QuickFacts, BLS Local Area Unemployment, DataShare SCC</li>';
-        html += '<li><strong>Housing</strong>: HUD CHAS data, CHPC Housing Needs Reports (chpc.net), PIT Count reports</li>';
-        html += '<li><strong>Water</strong>: Annual Water Quality Reports (CCR), PVWMA for Watsonville, State Water Board</li>';
-        html += '<li><strong>Energy</strong>: EnergySage, PG&E rate schedules, CEC, 3 Clean Energy</li>';
-        html += '<li><strong>Social Equity</strong>: Census ACS Gini index (B19083), CalEnviroScreen</li>';
-        html += '<li><strong>Peace & Justice</strong>: FBI UCR (crime-data-explorer.fr.cloud.gov), NeighborhoodScout, CA DOJ OpenJustice</li>';
-        html += '<li><strong>Political Voice</strong>: CA Secretary of State voter stats, Santa Cruz County Elections</li>';
-        html += '<li><strong>Gender Equality</strong>: CA Civil Rights Dept pay gap data, DataShare SCC Women\'s Wellbeing</li>';
-        html += '<li><strong>Networks</strong>: CA Broadband Report Card, FCC broadband maps, Equal Access SC</li>';
+        html += '<p><strong>Social Foundation:</strong></p><ul>';
+        html += '<li><strong>Food</strong>: Feeding America Map the Meal Gap, USDA Food Environment Atlas, local food bank annual reports</li>';
+        html += '<li><strong>Health</strong>: US Census ACS (<code>S2701</code>), County Health Rankings, CDC PLACES, county public health dashboards</li>';
+        html += '<li><strong>Education</strong>: State Dept of Education graduation tables, Census ACS (<code>S1501</code>), local school district LCAP reports</li>';
+        html += '<li><strong>Income & Work</strong>: Census ACS (<code>S1701</code> / <code>S1901</code>), BLS Local Area Unemployment Statistics (LAUS)</li>';
+        html += '<li><strong>Water & Sanitation</strong>: Municipal Annual Water Quality Reports (Consumer Confidence Reports), EPA SDWIS</li>';
+        html += '<li><strong>Energy</strong>: DOE LEAD Tool / ACEEE energy burden reports, municipal utility or regional CCA power content labels</li>';
+        html += '<li><strong>Networks</strong>: Census ACS internet subscriptions (<code>S2801</code>), FCC National Broadband Map</li>';
+        html += '<li><strong>Housing</strong>: Census ACS gross rent as % of income (<code>B25070</code>), HUD CHAS & Continuum of Care PIT homelessness counts</li>';
+        html += '<li><strong>Gender Equality & Social Equity</strong>: Census ACS Gini index (<code>B19083</code>), ACS median earnings by sex (<code>S2001</code>)</li>';
+        html += '<li><strong>Political Voice & Peace & Justice</strong>: County/municipal Registrar of Voters turnout certifications, FBI Crime Data Explorer / state DOJ OpenJustice</li>';
         html += '</ul>';
 
         html += '<p><strong>Ecological Ceiling:</strong></p><ul>';
-        html += '<li><strong>Ocean Acidification</strong>: MBARI publications, NOAA Ocean Acidification Program — need localized pH data</li>';
-        html += '<li><strong>Nitrogen Loading</strong>: PVWMA reports for south county; City of SC Water Dept for city-level — city data gap may be unfillable (different water source)</li>';
+        html += '<li><strong>Climate Change</strong>: City/county adopted Climate Action Plan GHG inventories (divided by inventory-year Census population)</li>';
+        html += '<li><strong>Air & Chemical Pollution</strong>: EPA Air Quality System (AQS) / local air district annual summaries, EPA Toxic Release Inventory (TRI) / state pesticide reports</li>';
+        html += '<li><strong>Freshwater & Nutrients</strong>: Municipal water urban water management plans, EPA SDWIS / state groundwater nitrate monitoring</li>';
+        html += '<li><strong>Land, Biodiversity & Ocean</strong>: USGS PAD-US / state 30×30 conservation tracker, MBARI / NOAA regional ocean monitoring</li>';
         html += '</ul>';
 
         // Methodology notes

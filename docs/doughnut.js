@@ -185,8 +185,8 @@ class Doughnut {
         this._arcLineWidth = 2;
         this._textInner = this._outInner + (this._section / 2);
         this._textOuter = this._outOuter - this._textSize;
-        this._donutFrosting = "rgb(71,112,32)";
-        this._donutFilling = "rgb(140,215,85)";
+        this._donutFrosting = "#56852d";
+        this._donutFilling = "#b4dc58";
 
         // Dimension level values
         this._minDonutLevelRadius = -100;

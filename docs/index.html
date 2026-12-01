@@ -415,16 +415,12 @@
     <header>
         <div class="header-left">
             <div>
-                <h1>Santa Cruz Doughnut Economics</h1>
-                <p>A portrait of social and ecological wellbeing</p>
+                <h1 id="siteTitle">Doughnut Economics Portrait</h1>
+                <p id="siteSubtitle">A portrait of social and ecological wellbeing</p>
             </div>
         </div>
         <div class="header-right">
-            <div class="jurisdiction-switcher">
-                <button class="jurisdiction-btn active" data-key="city_santa_cruz">City of Santa Cruz</button>
-                <button class="jurisdiction-btn" data-key="santa_cruz_county">Santa Cruz County</button>
-                <button class="jurisdiction-btn" data-key="watsonville">Watsonville</button>
-            </div>
+            <div class="jurisdiction-switcher" id="jurisdictionSwitcher"></div>
             <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
                 <span class="theme-icon" id="themeIcon">&#9790;</span>
             </button>
@@ -445,10 +441,6 @@
             <div class="summary-strip" id="summaryStrip"></div>
             <div class="page-links">
                 <a href="research.html" class="page-link">Data Gap Analysis</a>
-                <a href="outreach.html" class="page-link">Outreach Directory</a>
-                <a href="index-d3.html" class="page-link">D3 Visualization</a>
-                <a href="energy-deepdive.html" class="page-link">Energy Deep-Dive</a>
-                <a href="#" class="page-link" onclick="event.preventDefault(); AgentUI.showSettings()" style="opacity:0.5">AI Settings</a>
             </div>
         </div>
 
@@ -465,9 +457,8 @@
         <img id="lightboxImg" src="" alt="Source document">
     </div>
 
-    <script src="doughnut.js?5.1"></script>
+    <script src="doughnut.js?5.2"></script>
     <script src="data.js"></script>
-    <script src="agent-ui.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
